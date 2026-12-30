@@ -39,20 +39,22 @@ nav a:hover{text-decoration:underline}
 .button:hover{background:#17388f}
 .button.secondary{background:transparent;color:var(--blue);border-color:#9cb0d4}
 .button.secondary:hover{background:var(--soft)}
-.workflow{background:var(--panel);color:white;border-radius:1rem;padding:clamp(1.4rem,4vw,2.1rem)}
-.workflow .kicker,.workflow p{color:#c3d5fa}
-.workflow h2{font-size:1.55rem;letter-spacing:-.035em}
-.workflow a{display:flex;gap:12px;align-items:center;justify-content:space-between;color:white;text-decoration:none;padding:17px 0;border-top:1px solid #455b82}
+.highlights{background:var(--panel);color:white;border-radius:1rem;padding:clamp(1.4rem,4vw,2.1rem)}
+.highlights .kicker,.highlights p{color:#c3d5fa}
+.highlights h2{font-size:1.55rem;letter-spacing:-.035em}
+.highlights a{display:flex;gap:12px;align-items:center;justify-content:space-between;color:white;text-decoration:none;padding:17px 0;border-top:1px solid #455b82}
 
-.workflow small{display:block;color:#c3d5fa;font-size:.88rem}
+.highlights small{display:block;color:#c3d5fa;font-size:.88rem}
 
-.workflow a:hover strong{text-decoration:underline}
+.highlights a:hover strong{text-decoration:underline}
 
-.workflow a:focus-visible{outline-color:white}
+.highlights a:focus-visible{outline-color:white}
 
-.pdf{white-space:nowrap;font:600 .8rem monospace;color:#c3d5fa}
+.highlights a:last-child{padding-bottom:0}
+.highlights a>span[aria-hidden]{color:#c3d5fa;font-size:1.25rem}
 
-.workflow{scroll-margin-top:1rem}
+.card[id]{scroll-margin-top:1rem}
+.card:target{outline:2px solid var(--blue);outline-offset:2px}
 
 h1{font-size:clamp(2.35rem,5.1vw,4.6rem);letter-spacing:-.055em;text-wrap:balance}
 
@@ -129,7 +131,6 @@ nav ul{gap:.4rem .9rem}
 <li><a href="#projects">Projects</a></li>
 <li><a href="#ai">AI &amp; QA</a></li>
 <li><a href="#experience">Experience</a></li>
-<li><a href="#resumes">Résumés</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul></nav>
 </div></header>
@@ -143,9 +144,13 @@ nav ul{gap:.4rem .9rem}
 <a class="button" href="#work">Explore case studies <span aria-hidden="true"> ↓</span></a><a class="button secondary" href="#projects">See projects</a>
 </div>
 </div>
-<aside class="workflow" aria-labelledby="resume-heading" id="resumes"><p class="kicker">Download a résumé</p>
-<h2 id="resume-heading">Choose a role</h2>
-<a download="" href="Ian_Gumilang_QA_Manager.pdf"><span><strong>QA Engineering Manager</strong><small>Staffing, coaching and quality strategy</small></span><span class="pdf">PDF ↓</span></a><a download="" href="Ian_Gumilang_QA_Lead.pdf"><span><strong>QA Lead</strong><small>Regression planning and release decisions</small></span><span class="pdf">PDF ↓</span></a><a download="" href="Ian_Gumilang_Senior_QA_Engineer.pdf"><span><strong>Senior QA Engineer / SDET</strong><small>API frameworks, Android and CI debugging</small></span><span class="pdf">PDF ↓</span></a></aside>
+<aside class="highlights" aria-labelledby="highlights-heading">
+<p class="kicker">Case studies</p>
+<h2 id="highlights-heading">Selected results</h2>
+<a href="#test-reliability"><span><strong>Fewer automated test failures</strong><small>Failure rates fell from 10% to 3.5% across two Middle Mile projects.</small></span><span aria-hidden="true">↓</span></a>
+<a href="#regression-plans"><span><strong>Simpler CI pipelines</strong><small>I consolidated more than 10 Bamboo regression plans into three.</small></span><span aria-hidden="true">↓</span></a>
+<a href="#shipment-tests"><span><strong>End-to-end shipment testing</strong><small>I automated shipment creation in Python with pytest.</small></span><span aria-hidden="true">↓</span></a>
+</aside>
 </div>
 <div class="metrics" aria-label="Career at a glance">
 <div class="metric">
@@ -162,19 +167,19 @@ nav ul{gap:.4rem .9rem}
 <h2 id="work-heading">Selected engineering case studies</h2>
 <p class="section-intro">Six decisions from my work at Ninja Van, from choosing which tests to run to planning coverage when teams change.</p>
 <div class="cards work-grid">
-<article class="card"><div class="meta">
+<article id="test-reliability" class="card"><div class="meta">
 <span class="num">01</span><span class="label">Quality metrics</span>
 </div>
 <h3>Tracking failures across five projects</h3>
 <p>Teams shared a 3% automation test error target. I reviewed their results separately to see where we still needed to investigate.</p>
 <p class="result"><small>Outcome</small>In FY24, two Middle Mile projects went from 10% to 3.5%. Three pickup and drop-off projects recorded 1.4%.</p>
-<details><summary>How I approached it</summary><p>I reviewed failed tests alongside coverage and execution time. Middle Mile improved by 6.5 percentage points and finished 0.5 points above target. The rate measured failed automated tests divided by total automated tests. We excluded runs with over 80% failures as environment failures.</p></details><p class="tag">Failure analysis · Quality metrics</p></article><article class="card"><div class="meta">
+<details><summary>How I approached it</summary><p>I reviewed failed tests alongside coverage and execution time. Middle Mile improved by 6.5 percentage points and finished 0.5 points above target. The rate measured failed automated tests divided by total automated tests. We excluded runs with over 80% failures as environment failures.</p></details><p class="tag">Failure analysis · Quality metrics</p></article><article id="shipment-tests" class="card"><div class="meta">
 <span class="num">02</span><span class="label">Test architecture</span>
 </div>
 <h3>Migrating shipment tests to Python</h3>
 <p>Shipment tests needed reusable setup and a way to check results that became available after the initial API call.</p>
 <p class="result"><small>Outcome</small>I automated shipment creation end to end during the Java-to-Python migration.</p>
-<details><summary>How I approached it</summary><p>I built shared pytest fixtures for setup, passed shipment data between steps through an execution context and used polling to check responses as the shipment progressed.</p></details><p class="tag">Python · pytest · API testing</p></article><article class="card"><div class="meta">
+<details><summary>How I approached it</summary><p>I built shared pytest fixtures for setup, passed shipment data between steps through an execution context and used polling to check responses as the shipment progressed.</p></details><p class="tag">Python · pytest · API testing</p></article><article id="regression-plans" class="card"><div class="meta">
 <span class="num">03</span><span class="label">CI/CD</span>
 </div>
 <h3>Making regression runs fit the schedule</h3>
@@ -335,7 +340,7 @@ nav ul{gap:.4rem .9rem}
 <footer id="contact" class="contact"><div class="wrap">
 <div>
 <h3>Let’s connect</h3>
-<p>QA engineering leadership · Senior / Lead QA · SDET</p>
+<p>Message me on LinkedIn to discuss a role or request my résumé.</p>
 </div>
 <div class="actions">
 <a class="button" href="https://www.linkedin.com/in/ian-gumilang-7b403191/">LinkedIn <span aria-hidden="true"> ↗</span></a><a class="button secondary" href="https://github.com/iangumi">GitHub <span aria-hidden="true"> ↗</span></a>
